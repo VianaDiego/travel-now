@@ -11,17 +11,17 @@
 <body>
 
   <header>
+    <div id="searchDiv">
+        <input type="text" id="searchBar" placeholder="Enter your destination">
+        <button id="btnSearch">Search</button>
+        <button id="btnClear">Clear</button>
+    </div>
     <nav>
       <ul class="menu">
         <li><a href="#home">Home</a></li>
         <li><a href="#aboutUs">About Us</a></li>
         <li><a href="#contactUs">Contact Us</a></li>
       </ul>
-      <div id="searchDiv">
-        <input type="text" id="searchBar" placeholder="Enter your destination">
-        <button id="btnSearch">Search</button>
-        <button id="btnReset">Clear</button>
-      </div>
     </nav>
   </header>
   <div id="favicons">
@@ -37,6 +37,8 @@
     <h1>EXPLORE DREAM DESTINATION</h1>
     <p>The app dynamically fetches data from a structured JSON file to display relevant results.</p>
  </div>
+
+ <div id="displayResult" style="display: none; height: 100vh; background-color: #e4e4e4; padding: 20px;""></div>
 
  <div id="aboutUs" style="height: 100vh; background-color: #e4e4e4; padding: 20px;">
   <h1>ABOUT US</h1>

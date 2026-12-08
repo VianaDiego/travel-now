@@ -4,6 +4,12 @@
   padding: 0;
 }
 
+#searchDiv {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10p;
+}
+
 nav {
     display: flex;
     justify-content: space-evenly;
@@ -14,4 +20,7 @@ nav ul {
     display: flex;
     list-style: none;
     gap: 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
