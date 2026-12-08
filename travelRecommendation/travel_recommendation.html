@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Now</title>
+  <link rel="stylesheet" href="travel_recommendation.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+</head>
+<body>
+
+  <header>
+    <nav>
+      <ul class="menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#aboutUs">About Us</a></li>
+        <li><a href="#contactUs">Contact Us</a></li>
+      </ul>
+      <div id="searchDiv">
+        <input type="text" id="searchBar" placeholder="Enter your destination">
+        <button id="btnSearch">Search</button>
+        <button id="btnReset">Clear</button>
+      </div>
+    </nav>
+  </header>
+  <div id="favicons">
+    <aside style="display: flex; flex-direction: column; gap: 30px; position: fixed">
+      <a href="#"><i class="fa fa-twitter"></i></a>
+      <a href="#"><i class="fa fa-facebook"></i></a>
+      <a href="#"><i class="fa fa-instagram"></i></a>
+      <a href="#"><i class="fa fa-youtube"></i></a>
+    </aside>
+  </div>
+
+ <div id="home" style="height: 100vh; background-color: #f4f4f4; padding: 20px;">
+    <h1>EXPLORE DREAM DESTINATION</h1>
+    <p>The app dynamically fetches data from a structured JSON file to display relevant results.</p>
+ </div>
+
+ <div id="aboutUs" style="height: 100vh; background-color: #e4e4e4; padding: 20px;">
+  <h1>ABOUT US</h1>
+  <p>Texto do time</p>
+  <h2>Our Team</h2>
+  <div class="card">
+    <img src="https://st2.depositphotos.com/44176906/47900/i/450/depositphotos_479003304-stock-photo-dog-glasses-red-shirt-sits.jpg" alt="fotinha" style="width:20%">
+    <h3 class="teamName">dieggonc</h3>
+    <p>Passando um tempo na Discovery</p>
+    <p class="role">Top</p>
+
+ </div>
+
+ <div id="contactUs" style="height: 100vh; background-color: #d4d4d4; padding: 20px;">
+  <h1>CONTACT US</h1>
+  <p>Get in touch</p>
+  <form action="">
+    <label for="name">Name</label>
+    <input type="text" id="name" placeholder="Enter your name">
+
+    <label for="email">Email</label>
+    <input type="text" id="email" placeholder="Enter your email">
+
+    <label for="messageTxt">Message</label>
+    <textarea id="messageTxt" cols="30" rows="10" placeholder="Enter your message"></textarea>
+  </form>
+ </div>
+
+<script src="./travel_recommendation.js"></script>
+</body>
+</html>
