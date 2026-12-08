@@ -1,26 +1,356 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-#searchDiv {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10p;
-}
-
-nav {
-    display: flex;
-    justify-content: space-evenly;
-    align-items: center;
-}
-
-nav ul {
-    display: flex;
-    list-style: none;
-    gap: 30px;
-    position: sticky;
+/* =========================================
+   1. RESET E CONFIGURAÇÕES GERAIS
+   ========================================= */
+   * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  html {
+    scroll-behavior: smooth; /* Rolagem suave ao clicar nos links do menu */
+  }
+  
+  body {
+    color: #ffffff;
+    /* Imagem de fundo fixa cobrindo toda a janela + camada escura para leitura */
+    background: 
+      linear-gradient(rgba(10, 25, 35, 0.45), rgba(10, 25, 35, 0.55)),
+      url('https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=1920&q=80') 
+      no-repeat center center fixed;
+    background-size: cover;
+  }
+  
+  /* =========================================
+     2. HEADER E BARRA DE PESQUISA
+     ========================================= */
+  header {
+    position: fixed;
     top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background-color: rgba(15, 35, 42, 0.95);
+    padding: 0 40px;
     z-index: 1000;
-}
+  
+    /* Flexbox organiza Logo | Nav | Search */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    font-style: italic;
+    letter-spacing: 0.5px;
+  }
+  
+  nav .menu {
+    list-style: none;
+    display: flex;
+    gap: 32px;
+  }
+  
+  nav .menu a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: color 0.2s;
+  }
+  
+  nav .menu a:hover {
+    color: #147a74;
+  }
+  
+  /* Barra de pesquisa em formato de pílula */
+  .search-container {
+    background-color: #ffffff;
+    border-radius: 30px;
+    padding: 5px 8px 5px 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 380px;
+  }
+  
+  .search-container input {
+    border: none;
+    outline: none;
+    flex: 1; /* Ocupa todo o espaço livre antes dos botões */
+    font-size: 0.9rem;
+    color: #333333;
+  }
+  
+  .search-container input::placeholder {
+    color: #147a74;
+  }
+  
+  .search-container button {
+    background-color: #116466;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  
+  .search-container button:hover {
+    background-color: #0d4d4f;
+  }
+  
+  /* =========================================
+     3. BARRA LATERAL DE ÍCONES (ESQUERDA)
+     ========================================= */
+  #favicons {
+    position: fixed;
+    left: 24px;
+    top: 50%;
+    transform: translateY(-50%); /* Centraliza exatamente no meio da altura da tela */
+    z-index: 900;
+  
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  
+  #favicons a {
+    color: #ffffff;
+    font-size: 1.3rem;
+    text-decoration: none;
+    transition: transform 0.2s, color 0.2s;
+  }
+  
+  #favicons a:hover {
+    color: #147a74;
+    transform: scale(1.15);
+  }
+  
+  /* =========================================
+     4. ESTRUTURA PADRÃO DAS SEÇÕES
+     ========================================= */
+  section {
+    min-height: 100vh;
+    /* Padding-top compensa o header (70px) e padding-left afasta dos ícones sociais */
+    padding: 110px 80px 60px 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  /* =========================================
+     5. SEÇÃO HOME
+     ========================================= */
+  #home h1 {
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    max-width: 600px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+  
+  #home p {
+    max-width: 480px;
+    line-height: 1.6;
+    font-size: 1rem;
+    background-color: rgba(0, 0, 0, 0.35);
+    padding: 16px;
+    border-radius: 6px;
+  }
+  
+  /* =========================================
+     6. RESULTADOS DA BUSCA (#displayResult)
+     ========================================= */
+  #displayResult {
+    padding: 100px 80px 40px 100px;
+    min-height: 100vh;
+  }
+  
+  #displayResult h2 {
+    color: #e67e22;
+    font-size: 2rem;
+    margin-bottom: 24px;
+  }
+  
+  /* Grid para os cards de resultados ficarem lado a lado */
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 380px));
+    gap: 24px;
+  }
+  
+  .result-card {
+    background-color: #ffffff;
+    color: #222222;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  }
+  
+  .result-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+  }
+  
+  .result-card-body {
+    padding: 16px;
+  }
+  
+  .result-card-body h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    color: #111111;
+  }
+  
+  .result-card-body p {
+    font-size: 0.9rem;
+    color: #555555;
+    line-height: 1.4;
+  }
+  
+  /* =========================================
+     7. SEÇÃO ABOUT US
+     ========================================= */
+  #aboutUs {
+    justify-content: flex-start;
+  }
+  
+  #aboutUs h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+  }
+  
+  #aboutUs > p {
+    background-color: rgba(0, 0, 0, 0.45);
+    padding: 20px;
+    border-radius: 8px;
+    line-height: 1.6;
+    max-width: 1000px;
+    margin-bottom: 48px;
+  }
+  
+  /* Layout horizontal: Título "Our Team" à esquerda + Cards à direita */
+  .team-wrapper {
+    display: flex;
+    align-items: flex-start;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  
+  #aboutUs h2 {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.1;
+    max-width: 160px;
+  }
+  
+  .card {
+    background-color: rgba(15, 35, 42, 0.75);
+    padding: 20px;
+    border-radius: 10px;
+    width: 240px;
+    text-align: center;
+    backdrop-filter: blur(4px);
+  }
+  
+  .card img {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 12px;
+  }
+  
+  .card .teamName {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+  
+  .card p {
+    font-size: 0.85rem;
+    color: #dddddd;
+    margin-bottom: 14px;
+  }
+  
+  .card .role {
+    background-color: #1e4d6b;
+    color: #ffffff;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    display: inline-block;
+    margin-bottom: 0;
+  }
+  
+  /* =========================================
+     8. SEÇÃO CONTACT US (DUAS COLUNAS)
+     ========================================= */
+  #contactUs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+  }
+  
+  .contact-info h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+  }
+  
+  .contact-info p {
+    font-size: 1.1rem;
+  }
+  
+  #contactUs form {
+    background-color: rgba(0, 0, 0, 0.45);
+    padding: 28px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    backdrop-filter: blur(4px);
+  }
+  
+  #contactUs label {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  
+  #contactUs input,
+  #contactUs textarea {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 6px;
+    color: #ffffff;
+    outline: none;
+  }
+  
+  #contactUs input::placeholder,
+  #contactUs textarea::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+  }
+  
+  #contactUs button[type="submit"] {
+    background-color: #116466;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+  }

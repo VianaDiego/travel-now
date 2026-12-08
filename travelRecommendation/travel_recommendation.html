@@ -10,62 +10,66 @@
 </head>
 <body>
 
-  <header>
-    <div id="searchDiv">
+<header>
+    <div class="logo">Travel Now</div>
+    <nav>
+        <ul class="menu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#aboutUs">About Us</a></li>
+            <li><a href="#contactUs">Contact Us</a></li>
+        </ul>
+    </nav>
+    <search class="search-container">
         <input type="text" id="searchBar" placeholder="Enter your destination">
         <button id="btnSearch">Search</button>
         <button id="btnClear">Clear</button>
-    </div>
-    <nav>
-      <ul class="menu">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#aboutUs">About Us</a></li>
-        <li><a href="#contactUs">Contact Us</a></li>
-      </ul>
-    </nav>
-  </header>
-  <div id="favicons">
-    <aside style="display: flex; flex-direction: column; gap: 30px; position: fixed">
-      <a href="#"><i class="fa fa-twitter"></i></a>
-      <a href="#"><i class="fa fa-facebook"></i></a>
-      <a href="#"><i class="fa fa-instagram"></i></a>
-      <a href="#"><i class="fa fa-youtube"></i></a>
-    </aside>
-  </div>
+    </search>
+</header>
 
- <div id="home" style="height: 100vh; background-color: #f4f4f4; padding: 20px;">
-    <h1>EXPLORE DREAM DESTINATION</h1>
-    <p>The app dynamically fetches data from a structured JSON file to display relevant results.</p>
- </div>
+<aside id="favicons">
+    <a href="#"><i class="fa fa-twitter"></i></a>
+    <a href="#"><i class="fa fa-facebook"></i></a>
+    <a href="#"><i class="fa fa-instagram"></i></a>
+    <a href="#"><i class="fa fa-youtube"></i></a>
+</aside>
 
- <div id="displayResult" style="display: none; height: 100vh; background-color: #e4e4e4; padding: 20px;""></div>
+<main>
 
- <div id="aboutUs" style="height: 100vh; background-color: #e4e4e4; padding: 20px;">
-  <h1>ABOUT US</h1>
-  <p>Texto do time</p>
-  <h2>Our Team</h2>
-  <div class="card">
-    <img src="https://st2.depositphotos.com/44176906/47900/i/450/depositphotos_479003304-stock-photo-dog-glasses-red-shirt-sits.jpg" alt="fotinha" style="width:20%">
-    <h3 class="teamName">dieggonc</h3>
-    <p>Passando um tempo na Discovery</p>
-    <p class="role">Top</p>
+    <section id="home">
+        <h1>EXPLORE DREAM DESTINATION</h1>
+        <p>The app dynamically fetches data from a structured JSON file to display relevant results.</p>
+    </section>
 
- </div>
+    <article id="displayResult"></article>
 
- <div id="contactUs" style="height: 100vh; background-color: #d4d4d4; padding: 20px;">
-  <h1>CONTACT US</h1>
-  <p>Get in touch</p>
-  <form action="">
-    <label for="name">Name</label>
-    <input type="text" id="name" placeholder="Enter your name">
+    <section id="aboutUs">
+        <h1>ABOUT US</h1>
+        <p>Texto do time</p>
+        <h2>Our Team</h2>
+        <article class="card">
+            <img src="https://st2.depositphotos.com/44176906/47900/i/450/depositphotos_479003304-stock-photo-dog-glasses-red-shirt-sits.jpg" alt="fotinha" style="width:20%">
+            <h3 class="teamName">dieggonc</h3>
+            <p>Passando um tempo na Discovery</p>
+            <p class="role">Top</p>
+        </article>
+    </section>
 
-    <label for="email">Email</label>
-    <input type="text" id="email" placeholder="Enter your email">
+    <section id="contactUs">
+        <h1>CONTACT US</h1>
+        <p>Get in touch</p>
+        <form action="">
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="Enter your name">
 
-    <label for="messageTxt">Message</label>
-    <textarea id="messageTxt" cols="30" rows="10" placeholder="Enter your message"></textarea>
-  </form>
- </div>
+            <label for="email">Email</label>
+            <input type="text" id="email" placeholder="Enter your email">
+
+            <label for="messageTxt">Message</label>
+            <textarea id="messageTxt" cols="30" rows="10" placeholder="Enter your message"></textarea>
+        </form>
+    </section>
+</main>
+
 
 <script src="./travel_recommendation.js"></script>
 </body>
