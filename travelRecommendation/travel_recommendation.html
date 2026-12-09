@@ -40,23 +40,39 @@
         <p>The app dynamically fetches data from a structured JSON file to display relevant results.</p>
     </section>
 
-    <article id="displayResult"></article>
+    <article id="displayResult" style="display: none;"></article>
 
     <section id="aboutUs">
         <h1>ABOUT US</h1>
         <p>Texto do time</p>
-        <h2>Our Team</h2>
-        <article class="card">
-            <img src="https://st2.depositphotos.com/44176906/47900/i/450/depositphotos_479003304-stock-photo-dog-glasses-red-shirt-sits.jpg" alt="fotinha" style="width:20%">
-            <h3 class="teamName">dieggonc</h3>
-            <p>Passando um tempo na Discovery</p>
-            <p class="role">Top</p>
-        </article>
+        <div class="team-wrapper">
+            <h2>Our Team</h2>
+            <article class="card">
+                <img src="https://st2.depositphotos.com/44176906/47900/i/450/depositphotos_479003304-stock-photo-dog-glasses-red-shirt-sits.jpg" alt="Cachorro no PC">
+                <h3 class="teamName">Linuzz Torbaldzz</h3>
+                <p>Torbaldzz leads the Systems's team</p>
+                <p class="role">Lead OST</p>
+            </article>
+            <article class="card">
+                <img src="https://st2.depositphotos.com/44176906/47900/i/450/depositphotos_479003304-stock-photo-dog-glasses-red-shirt-sits.jpg" alt="Cachorro no PC">
+                <h3 class="teamName">Gustav Guanabaruh</h3>
+                <p>Guanabaruh teaches all dev's team</p>
+                <p class="role">Professor</p>
+            </article>
+            <article class="card">
+                <img src="https://st2.depositphotos.com/44176906/47900/i/450/depositphotos_479003304-stock-photo-dog-glasses-red-shirt-sits.jpg" alt="Cachorro no PC">
+                <h3 class="teamName">Diogo Vienna</h3>
+                <p>Vienna helps Torbaldzz and Guanabaruh</p>
+                <p class="role">Trainee</p>
+            </article>
+        </div>
     </section>
 
     <section id="contactUs">
-        <h1>CONTACT US</h1>
-        <p>Get in touch</p>
+        <div class="contact-info">
+            <h1>CONTACT US</h1>
+            <p>Get in touch</p>
+        </div>
         <form action="">
             <label for="name">Name</label>
             <input type="text" id="name" placeholder="Enter your name">
@@ -66,6 +82,8 @@
 
             <label for="messageTxt">Message</label>
             <textarea id="messageTxt" cols="30" rows="10" placeholder="Enter your message"></textarea>
+
+            <button type="submit">Submit</button>
         </form>
     </section>
 </main>
