@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Now</title>
+  <link rel="stylesheet" href="travel_recommendation.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+</head>
+<body>
+
+<header>
+    <div class="logo">Travel Now</div>
+    <nav>
+        <ul class="menu">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./about.html">About Us</a></li>
+            <li><a href="#contactUs">Contact Us</a></li>
+        </ul>
+    </nav>
+    <search class="search-container" style="visibility: hidden;">
+        <input type="text" id="searchBar" placeholder="Enter your destination">
+        <button id="btnSearch">Search</button>
+        <button id="btnClear">Clear</button>
+    </search>
+</header>
+
+<aside id="favicons">
+    <a href="#"><i class="fa fa-twitter"></i></a>
+    <a href="#"><i class="fa fa-facebook"></i></a>
+    <a href="#"><i class="fa fa-instagram"></i></a>
+    <a href="#"><i class="fa fa-youtube"></i></a>
+</aside>
+
+<main>
+    <section id="contactUs">
+        <div class="contact-info">
+            <h1>CONTACT US</h1>
+            <p>Get in touch</p>
+        </div>
+        <form action="">
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="Enter your name">
+
+            <label for="email">Email</label>
+            <input type="text" id="email" placeholder="Enter your email">
+
+            <label for="messageTxt">Message</label>
+            <textarea id="messageTxt" cols="30" rows="10" placeholder="Enter your message"></textarea>
+
+            <button type="submit">Submit</button>
+        </form>
+    </section>
+</main>
+
+<script src="./travel_recommendation.js"></script>
+</body>
+</html>

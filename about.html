@@ -14,12 +14,12 @@
     <div class="logo">Travel Now</div>
     <nav>
         <ul class="menu">
-            <li><a href="#home">Home</a></li>
+            <li><a href="./index.html">Home</a></li>
             <li><a href="#aboutUs">About Us</a></li>
-            <li><a href="#contactUs">Contact Us</a></li>
+            <li><a href="./contact.html">Contact Us</a></li>
         </ul>
     </nav>
-    <search class="search-container">
+    <search class="search-container" style="visibility: hidden;">
         <input type="text" id="searchBar" placeholder="Enter your destination">
         <button id="btnSearch">Search</button>
         <button id="btnClear">Clear</button>
@@ -34,14 +34,6 @@
 </aside>
 
 <main>
-
-    <section id="home">
-        <h1>EXPLORE DREAM DESTINATION</h1>
-        <p>The app dynamically fetches data from a structured JSON file to display relevant results.</p>
-    </section>
-
-    <article id="displayResult" style="display: none;"></article>
-
     <section id="aboutUs">
         <h1>ABOUT US</h1>
         <p>Texto do time</p>
@@ -66,25 +58,6 @@
                 <p class="role">Trainee</p>
             </article>
         </div>
-    </section>
-
-    <section id="contactUs">
-        <div class="contact-info">
-            <h1>CONTACT US</h1>
-            <p>Get in touch</p>
-        </div>
-        <form action="">
-            <label for="name">Name</label>
-            <input type="text" id="name" placeholder="Enter your name">
-
-            <label for="email">Email</label>
-            <input type="text" id="email" placeholder="Enter your email">
-
-            <label for="messageTxt">Message</label>
-            <textarea id="messageTxt" cols="30" rows="10" placeholder="Enter your message"></textarea>
-
-            <button type="submit">Submit</button>
-        </form>
     </section>
 </main>
 

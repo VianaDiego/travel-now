@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Now</title>
+  <link rel="stylesheet" href="travel_recommendation.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+</head>
+<body>
+
+<header>
+    <div class="logo">Travel Now</div>
+    <nav>
+        <ul class="menu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="./about.html">About Us</a></li>
+            <li><a href="./contact.html">Contact Us</a></li>
+        </ul>
+    </nav>
+    <search class="search-container">
+        <input type="text" id="searchBar" placeholder="Enter your destination">
+        <button id="btnSearch">Search</button>
+        <button id="btnClear">Clear</button>
+    </search>
+</header>
+
+<aside id="favicons">
+    <a href="#"><i class="fa fa-twitter"></i></a>
+    <a href="#"><i class="fa fa-facebook"></i></a>
+    <a href="#"><i class="fa fa-instagram"></i></a>
+    <a href="#"><i class="fa fa-youtube"></i></a>
+</aside>
+
+<main>
+    <section id="home">
+        <h1>EXPLORE DREAM DESTINATION</h1>
+        <p>The app dynamically fetches data from a structured JSON file to display relevant results.</p>
+    </section>
+
+    <article id="displayResult" style="display: none;"></article>
+</main>
+
+<script src="./travel_recommendation.js"></script>
+</body>
+</html>
